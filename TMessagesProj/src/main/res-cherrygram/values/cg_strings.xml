@@ -597,9 +597,9 @@
     \nIf the logo **displays correctly and stays within your camera area**, please keep this option enabled.
     \nIt helps promote the app and support the project — I would really appreciate it! ❤️</string>
 
-    <string name="DP_Donate_Method_Int">International payment systems</string>
-    <string name="DP_Donate_Method_Rus">For residents of the Russian Federation</string>
-    <string name="DP_Donate_Method_Uzb">For residents of Uzbekistan</string>
+    <string name="DP_Donate_Method_Int">International payment systems (Visa, MasterCard, Crypto)</string>
+    <string name="DP_Donate_Method_Rus">For residents of Ethiopia (Telebirr, CBE Birr, Bank Transfer)</string>
+    • <string name="DP_Donate_Method_Uzb">For international users (PayPal, USDT)</string>
     <string name="DP_Donate_Method_Surname">Please contact **@Programers_project** if the payment system requires the recipient\'s personal information.</string>
 
     <string name="DP_Donate_Exclusive">Exclusive for supporters</string>
