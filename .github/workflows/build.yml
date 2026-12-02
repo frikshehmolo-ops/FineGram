@@ -23,11 +23,15 @@ jobs:
         with:
           validate-wrappers: false
 
-      - name: Create dummy google-services.json if missing
+      - name: Create required secrets and google-services files
         run: |
           if [ ! -f TMessagesProj/google-services.json ]; then
-            echo '{"project_info":{"project_number":"1234567890","project_id":"finegram-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:1234567890:android:1234567890abcdef","android_client_info":{"package_name":"uz.unnarsx.cherrygram"}},"api_key":[{"current_key":"AIzaSyDummyKeyForBuild1234567890"}]}]}' > TMessagesProj/google-services.json
+            echo '{"project_info":{"project_number":"1234567890","project_id":"finegram-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:31992543:android:37c6635e2406ec7d7dc8cdaba10bd334","android_client_info":{"package_name":"uz.unnarsx.cherrygram"}},"api_key":[{"current_key":"AIzaSyDummyKeyForBuild1234567890"}]}]}' > TMessagesProj/google-services.json
           fi
+          cat << 'EOF' > secrets_for_ci.env
+          APP_ID=1234567
+          APP_HASH=abcdef1234567890
+          EOF
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -39,4 +43,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FineGram-APK
-          path: TMessagesProj/build/outputs/apk/**/*.apk
+          path: TMessagesProj_App/build/outputs/apk/**/*.apk
