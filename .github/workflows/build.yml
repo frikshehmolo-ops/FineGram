@@ -12,9 +12,6 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Force update all submodules
-        run: git submodule sync --recursive && git submodule update --init --recursive
-
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
@@ -26,7 +23,7 @@ jobs:
         with:
           validate-wrappers: false
 
-      - name: Create required secrets and google-services files
+      - name: Create required secrets and missing C++ stubs
         run: |
           if [ ! -f TMessagesProj/google-services.json ]; then
             echo '{"project_info":{"project_number":"1234567890","project_id":"finegram-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:31992543:android:37c6635e2406ec7d7dc8cdaba10bd334","android_client_info":{"package_name":"uz.unnarsx.cherrygram"}},"api_key":[{"current_key":"AIzaSyDummyKeyForBuild1234567890"}]}]}' > TMessagesProj/google-services.json
@@ -35,6 +32,10 @@ jobs:
           APP_ID=1234567
           APP_HASH=abcdef1234567890
           EOF
+          mkdir -p TMessagesProj/jni/security
+          if [ ! -f TMessagesProj/jni/security/secure_validator.cpp ]; then
+            echo '#include <jni.h>' > TMessagesProj/jni/security/secure_validator.cpp
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -47,3 +48,4 @@ jobs:
         with:
           name: FineGram-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
+
