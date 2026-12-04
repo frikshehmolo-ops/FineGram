@@ -115,6 +115,10 @@
     </queries>
 
     <application
+		        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-7606248909838358~1738558150"/>
+
         android:name="org.telegram.messenger.ApplicationLoader"
         android:allowBackup="true"
         android:restoreAnyVersion="true"
