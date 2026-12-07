@@ -434,6 +434,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsView.addTabToIgnoreClick(tabs[INDEX_PROFILE]);
         tabsView.addTabToIgnoreClick(tabs[INDEX_CALLS]);
 
+          // የ AI ቁልፍ መፍጠር
+        GlassTabView aiTab = GlassTabView.createMainTab(context, resourceProvider, GlassTabView.TabAnimation.CHATS, R.string.CG_AppName);
+        aiTab.setOnClickListener(v -> showFineGramAIDialog());
+
         for (int index = 0; index < tabs.length; index++) {
             final GlassTabView view = tabs[index];
 
@@ -457,8 +461,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
             tabsView.addView(tabs[index]);
             tabsView.setViewVisible(view, true, false);
+
+            // ልክ ከ Contacts ቀጥሎ (ከ Settings በፊት) FineGram AI ቁልፍን ያስገባል
+            if (index == INDEX_CONTACTS) {
+                tabsView.addView(aiTab);
+                tabsView.setViewVisible(aiTab, true, false);
+            }
         }
-        checkUi_callTabVisible(getUserConfig().showCallsTab, false);*/
+        checkUi_callTabVisible(getUserConfig().showCallsTab, false);
+
 
         if (CherrygramAppearanceConfig.INSTANCE.getShowMainTabs()) {
             View clickInterceptorView = new View(context);
