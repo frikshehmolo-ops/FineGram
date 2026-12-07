@@ -687,7 +687,7 @@ extern "C" int registerNativeTgNetFunctions(JavaVM *vm, JNIEnv *env) {
     }
 
 //    if (secure_validator::has_jni_hook(env) || secure_validator::has_xhook() || !secure_validator::validate_signature(env)) {
-//        jclass_ConnectionsManager_onUpdate = env->GetStaticMethodID(jclass_ConnectionsManager, skCrypt("onLogout"), skCrypt("(I)V"));
+       jclass_ConnectionsManager_onUpdate = env->GetStaticMethodID(jclass_ConnectionsManager, skCrypt("onLogout"), skCrypt("(I)V"));
 //        if (jclass_ConnectionsManager_onUpdate == nullptr) {
 //            return JNI_FALSE;
 //        }
