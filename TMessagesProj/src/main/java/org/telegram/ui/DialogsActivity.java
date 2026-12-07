@@ -5715,6 +5715,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         glassEngine.setPositionsMerger(new GlassPositionsMerger(Float.POSITIVE_INFINITY, dp(48)));
 
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
+                if (fragmentView instanceof android.widget.FrameLayout) {
+            com.google.android.gms.ads.AdView bannerAd = org.telegram.messenger.FineGramAdsManager.createBannerAd(context);
+            ((android.widget.FrameLayout) fragmentView).addView(bannerAd, org.telegram.ui.Components.LayoutHelper.createFrame(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT, android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL, 0, 56, 0, 0));
+                }
         return fragmentView;
     }
 
