@@ -23,7 +23,7 @@ jobs:
         with:
           validate-wrappers: false
 
-      - name: Create required secrets and missing C++ stubs
+      - name: Create required secrets, keystore, and C++ stubs
         run: |
           if [ ! -f TMessagesProj/google-services.json ]; then
             echo '{"project_info":{"project_number":"1234567890","project_id":"finegram-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:31992543:android:37c6635e2406ec7d7dc8cdaba10bd334","android_client_info":{"package_name":"uz.unnarsx.cherrygram"}},"api_key":[{"current_key":"AIzaSyDummyKeyForBuild1234567890"}]}]}' > TMessagesProj/google-services.json
@@ -31,10 +31,21 @@ jobs:
           cat << 'EOF' > secrets_for_ci.env
           APP_ID=1234567
           APP_HASH=abcdef1234567890
+          SIGNING_KEY_PASSWORD=finegram
+          SIGNING_KEY_ALIAS=finegram
+          SIGNING_STORE_PASSWORD=finegram
           EOF
+          keytool -genkey -v -keystore Your_Key.jks -alias finegram -keyalg RSA -keysize 2048 -validity 10000 -storepass finegram -keypass finegram -dname "CN=FineGram, OU=Dev, O=FineGram, L=AddisAbaba, S=AA, C=ET"
           mkdir -p TMessagesProj/jni/security TMessagesProj/jni/colorado
           echo '#include <jni.h>' > TMessagesProj/jni/security/secure_validator.cpp
-          echo '#pragma once' > TMessagesProj/jni/security/skCrypter.hpp
+          cat << 'EOF' > TMessagesProj/jni/security/skCrypter.hpp
+          #pragma once
+          #include <jni.h>
+          #define skCrypt(str) (str)
+          namespace secure_validator {
+              inline void maybeForceDisconnectOrUpdate(JNIEnv* env, jint instanceNum, jint mode) {}
+          }
+          EOF
           echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
       - name: Grant execute permission for gradlew
