@@ -13,7 +13,7 @@
 #include <openssl/pem.h>
 #include <openssl/aes.h>
 
-//#include "security/skCrypter.hpp"
+#include "security/skCrypter.hpp"
 
 JavaVM *java;
 
