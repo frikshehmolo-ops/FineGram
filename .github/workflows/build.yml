@@ -32,10 +32,10 @@ jobs:
           APP_ID=1234567
           APP_HASH=abcdef1234567890
           EOF
-          mkdir -p TMessagesProj/jni/security
-          if [ ! -f TMessagesProj/jni/security/secure_validator.cpp ]; then
-            echo '#include <jni.h>' > TMessagesProj/jni/security/secure_validator.cpp
-          fi
+          mkdir -p TMessagesProj/jni/security TMessagesProj/jni/colorado
+          echo '#include <jni.h>' > TMessagesProj/jni/security/secure_validator.cpp
+          echo '#pragma once' > TMessagesProj/jni/security/skCrypter.hpp
+          echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -48,4 +48,3 @@ jobs:
         with:
           name: FineGram-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
-
