@@ -2054,5 +2054,58 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         return true;
     }
     /** Cherrygram finish */
+    private void showFineGramAIDialog() {
+        android.app.Activity activity = getParentActivity();
+        if (activity == null) return;
+
+        int credits = org.telegram.messenger.FineGramAdsManager.getRemainingAICredits(activity);
+        if (credits <= 0) {
+            new org.telegram.ui.ActionBar.AlertDialog.Builder(activity)
+                .setTitle("FineGram AI ✨")
+                .setMessage("You have used all your free AI credits. Watch a short ad to unlock 5 more AI questions!")
+                .setPositiveButton("Watch Ad (Unlock 5)", (dialog, which) -> {
+                    org.telegram.messenger.FineGramAdsManager.showRewardedAdForAI(activity, () -> {
+                        showFineGramAIDialog();
+                    });
+                })
+                .setNegativeButton("Close", null)
+                .show();
+            return;
+        }
+
+        android.widget.EditText input = new android.widget.EditText(activity);
+        input.setHint("Ask FineGram AI anything... (Credits left: " + credits + ")");
+        input.setPadding(40, 30, 40, 30);
+
+        new org.telegram.ui.ActionBar.AlertDialog.Builder(activity)
+            .setTitle("FineGram AI ✨ (Credits: " + credits + ")")
+            .setView(input)
+            .setPositiveButton("Ask", (dialog, which) -> {
+                String question = input.getText().toString().trim();
+                if (!question.isEmpty()) {
+                    org.telegram.messenger.FineGramAdsManager.useOneAICredit(activity);
+                    org.telegram.ui.ActionBar.AlertDialog progress = new org.telegram.ui.ActionBar.AlertDialog(activity, 3);
+                    progress.show();
+                    org.telegram.messenger.FineGramAIHelper.askGemini(question, new org.telegram.messenger.FineGramAIHelper.AICallback() {
+                        @Override
+                        public void onSuccess(String response) {
+                            progress.dismiss();
+                            new org.telegram.ui.ActionBar.AlertDialog.Builder(activity)
+                                .setTitle("FineGram AI Response")
+                                .setMessage(response)
+                                .setPositiveButton("OK", null)
+                                .show();
+                        }
+                        @Override
+                        public void onError(String error) {
+                            progress.dismiss();
+                            android.widget.Toast.makeText(activity, "Error: " + error, android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
 
 }
