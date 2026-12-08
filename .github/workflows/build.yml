@@ -48,7 +48,7 @@ jobs:
           EOF
           echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
-            - name: Fix missing Extra references in Cherrygram Kotlin files
+      - name: Fix missing Extra references in Cherrygram Kotlin files
         run: |
           cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.java
           package uz.unnarsx.cherrygram;
