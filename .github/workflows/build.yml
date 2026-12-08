@@ -79,10 +79,14 @@ jobs:
           }
           EOF
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-          sed -i '405,425s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
-          sed -i '119s/Extra\.[A-Z0-9_]*/emptyArray<String>()/g; 138s/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramAppearanceConfig.kt
-          sed -i '163s/Extra\.[A-Z0-9_]*/emptyArray<String>()/g; 182s/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramMessagesConfig.kt
-
+          sed -i 's/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramAppearanceConfig.kt
+          sed -i 's/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramMessagesConfig.kt
+          cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
+          package uz.unnarsx.cherrygram.chats
+          object CGMessageMenuInjector {
+              @JvmStatic fun injectMenu(vararg args: Any?) {}
+          }
+          EOF
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
