@@ -73,12 +73,17 @@ jobs:
               public static final String[] GITLAB_RAW_URL_BADGE_COLORS_HASH = new String[]{};
               public static final String[] FILE_NAME_TON_RATE = new String[]{};
               public static final String[] FILE_NAME_TON_RATE_HASH = new String[]{};
+              public static final String[] GITLAB_RAW_URL_DEFAULT_SETTINGS = new String[]{};
+              public static final String[] GITLAB_RAW_URL_SNOWFALL_EFFECT = new String[]{};
+              public static final String[] GITLAB_RAW_URL_CUSTOM_REACTIONS = new String[]{};
+              public static final String[] GITLAB_RAW_URL_DISABLE_ADS = new String[]{};
               public static boolean isDirectApp() { return true; }
               public static boolean isMarketApp() { return false; }
               public static String getUrl() { return ""; }
           }
           EOF
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
+          sed -i 's/.*MessageMenuCompactView.*/\/\/ removed/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
 
 
       - name: Grant execute permission for gradlew
