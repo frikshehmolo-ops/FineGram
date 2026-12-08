@@ -48,7 +48,7 @@ jobs:
           EOF
           echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
-      - name: Fix missing Extra references in Cherrygram Kotlin files
+            - name: Fix missing Extra references in Cherrygram Kotlin files
         run: |
           cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.java
           package uz.unnarsx.cherrygram;
@@ -56,7 +56,8 @@ jobs:
               public static final String TG_ID = "";
               public static final String APP_ID = "";
               public static final String APP_HASH = "";
-              public static final String TG_BLOCKED_URL = "";
+              public static final String VERIF_LOG = "";
+              public static final String[] TG_BLOCKED_URL = new String[]{};
               public static final String[] FILE_NAME_HASH = new String[]{};
               public static final String[] GITLAB_RAW_URL_HASH = new String[]{};
               public static final String[] FILE_NAME_MARKETPLACE = new String[]{};
@@ -78,6 +79,7 @@ jobs:
           }
           EOF
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
+
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
