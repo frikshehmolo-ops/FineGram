@@ -57,18 +57,18 @@ jobs:
               public static final String APP_ID = "";
               public static final String APP_HASH = "";
               public static final String FILE_NAME_HASH = "";
-              public static final String GITLAB_RAW_URL_HASH = "";
+              public static final String[] GITLAB_RAW_URL_HASH = new String[]{};
               public static final String FILE_NAME_MARKETPLACE = "";
               public static final String FILE_NAME_MARKETPLACE_HASH = "";
-              public static final String GITLAB_RAW_URL_MARKETPLACE_HASH = "";
-              public static final String GITLAB_RAW_URL_BLOCKED = "";
+              public static final String[] GITLAB_RAW_URL_MARKETPLACE_HASH = new String[]{};
+              public static final String[] GITLAB_RAW_URL_BLOCKED = new String[]{};
               public static final String FILE_NAME_BLOCKED = "";
               public static final String FILE_NAME_BLOCKED_HASH = "";
-              public static final String GITLAB_RAW_URL_BLOCKED_HASH = "";
-              public static final String GITLAB_RAW_URL_BADGE_COLORS = "";
+              public static final String[] GITLAB_RAW_URL_BLOCKED_HASH = new String[]{};
+              public static final String[] GITLAB_RAW_URL_BADGE_COLORS = new String[]{};
               public static final String FILE_NAME_BADGE_COLORS = "";
               public static final String FILE_NAME_BADGE_COLORS_HASH = "";
-              public static final String GITLAB_RAW_URL_BADGE_COLORS_HASH = "";
+              public static final String[] GITLAB_RAW_URL_BADGE_COLORS_HASH = new String[]{};
               public static final String FILE_NAME_TON_RATE = "";
               public static final String FILE_NAME_TON_RATE_HASH = "";
               public static boolean isDirectApp() { return true; }
@@ -76,7 +76,6 @@ jobs:
               public static String getUrl() { return ""; }
           }
           EOF
-          sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
