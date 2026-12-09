@@ -79,8 +79,6 @@ jobs:
           }
           EOF
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-          sed -i 's/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramAppearanceConfig.kt
-          sed -i 's/Extra\.[A-Z0-9_]*/emptyArray<String>()/g' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/core/configs/CherrygramMessagesConfig.kt
           cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
           package uz.unnarsx.cherrygram.chats
           object CGMessageMenuInjector {
