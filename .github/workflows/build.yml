@@ -73,7 +73,13 @@ jobs:
               out.write("}\n")
           '
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-                    find TMessagesProj/src -type f ! -name "CGMessageMenuInjector.kt" \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/.*CGMessageMenuInjector\.INSTANCE.*/\/\/ removed/g' {} +
+              cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
+          package uz.unnarsx.cherrygram.chats
+          object CGMessageMenuInjector {
+              @JvmStatic fun injectMenu(vararg args: Any?) {}
+          }
+          EOF
+          find TMessagesProj/src -type f ! -name "CGMessageMenuInjector.kt" \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/.*CGMessageMenuInjector\.INSTANCE.*/\/\/ removed/g' {} +
 
 
 
