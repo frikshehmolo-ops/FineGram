@@ -16,7 +16,8 @@ import java.util.concurrent.Executors;
 public class FineGramAIHelper {
     // የራስህን Gemini API Key እዚህ ጋር አስገባ
     private static final String GEMINI_API_KEY = "AQ.Ab8RN6L14AeF4UAL_bVEukrz-rOvUNxs-YE0Ac24ropGaoZX1g";
-    private static final String API_URL =     private static final String API_URL = "https://googleapis.com" + GEMINI_API_KEY;
+    private static final String API_URL = "https://googleapis.com" + GEMINI_API_KEY;
+
 
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
