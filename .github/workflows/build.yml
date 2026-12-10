@@ -48,11 +48,12 @@ jobs:
           EOF
           echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
-      - name: Auto-generate complete Extra.java and fix Kotlin stubs
+      - name: Auto-generate all missing Cherrygram stubs
         run: |
           python3 -c '
           import os, re
           vars_found = set()
+          imports_found = set()
           for root, _, files in os.walk("TMessagesProj"):
               for f in files:
                   if f.endswith((".kt", ".java")) and f != "Extra.java":
@@ -60,6 +61,9 @@ jobs:
                       for m in re.findall(r"Extra\.([A-Za-z0-9_]+)", content):
                           if not m.startswith(("is", "get")):
                               vars_found.add(m)
+                      for imp in re.findall(r"import\s+(uz\.unnarsx\.cherrygram\.[a-zA-Z0-9_.]+)", content):
+                          imports_found.add(imp)
+          os.makedirs("TMessagesProj/src/main/java/uz/unnarsx/cherrygram", exist_ok=True)
           with open("TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.java", "w") as out:
               out.write("package uz.unnarsx.cherrygram;\npublic class Extra {\n")
               for v in sorted(vars_found):
@@ -71,15 +75,22 @@ jobs:
               out.write("    public static boolean isMarketApp() { return false; }\n")
               out.write("    public static String getUrl() { return \"\"; }\n")
               out.write("}\n")
+          for imp in sorted(imports_found):
+              parts = imp.split(".")
+              cls_name = parts[-1]
+              if not cls_name[0].isupper():
+                  continue
+              pkg = ".".join(parts[:-1])
+              rel_dir = os.path.join("TMessagesProj/src/main/java", *parts[:-1])
+              os.makedirs(rel_dir, exist_ok=True)
+              java_path = os.path.join(rel_dir, cls_name + ".java")
+              kt_path = os.path.join(rel_dir, cls_name + ".kt")
+              if not os.path.exists(java_path) and not os.path.exists(kt_path):
+                  with open(java_path, "w") as jf:
+                      jf.write(f"package {pkg};\nimport android.content.Context;\nimport android.widget.FrameLayout;\npublic class {cls_name} extends FrameLayout {{\n    public {cls_name}(Context c) {{ super(c); }}\n    public {cls_name}() {{ super(null); }}\n}}\n")
           '
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-              cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
-          package uz.unnarsx.cherrygram.chats
-          object CGMessageMenuInjector {
-              @JvmStatic fun injectMenu(vararg args: Any?) {}
-          }
-          EOF
-          find TMessagesProj/src -type f ! -name "CGMessageMenuInjector.kt" \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/.*CGMessageMenuInjector\.INSTANCE.*/\/\/ removed/g' {} +
+          find TMessagesProj/src -type f -exec sed -i 's/.*CGMessageMenuInjector\.INSTANCE.*/\/\/ removed/g' {} +
 
 
 
