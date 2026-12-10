@@ -73,12 +73,8 @@ jobs:
               out.write("}\n")
           '
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-          cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
-          package uz.unnarsx.cherrygram.chats
-          object CGMessageMenuInjector {
-              @JvmStatic fun injectMenu(vararg args: Any?) {}
-          }
-          EOF
+          find TMessagesProj/src -name "*.java" -o -name "*.kt" | xargs sed -i 's/.*CGMessageMenuInjector.*/\/\/ removed/g'
+
 
 
       - name: Grant execute permission for gradlew
