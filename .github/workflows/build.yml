@@ -73,7 +73,7 @@ jobs:
               out.write("}\n")
           '
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
-          find TMessagesProj/src -name "*.java" -o -name "*.kt" | xargs sed -i 's/.*CGMessageMenuInjector.*/\/\/ removed/g'
+                    find TMessagesProj/src -type f ! -name "CGMessageMenuInjector.kt" \( -name "*.java" -o -name "*.kt" \) -exec sed -i 's/.*CGMessageMenuInjector\.INSTANCE.*/\/\/ removed/g' {} +
 
 
 
