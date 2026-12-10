@@ -48,36 +48,30 @@ jobs:
           EOF
           echo '#pragma once' > TMessagesProj/jni/colorado/colorado.h
 
-      - name: Fix missing Extra references in Cherrygram Kotlin files
+      - name: Auto-generate complete Extra.java and fix Kotlin stubs
         run: |
-          cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.java
-          package uz.unnarsx.cherrygram;
-          public class Extra {
-              public static final String TG_ID = "";
-              public static final String APP_ID = "";
-              public static final String APP_HASH = "";
-              public static final String VERIF_LOG = "";
-              public static final String[] TG_BLOCKED_URL = new String[]{};
-              public static final String[] FILE_NAME_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_HASH = new String[]{};
-              public static final String[] FILE_NAME_MARKETPLACE = new String[]{};
-              public static final String[] FILE_NAME_MARKETPLACE_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_MARKETPLACE_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_BLOCKED = new String[]{};
-              public static final String[] FILE_NAME_BLOCKED = new String[]{};
-              public static final String[] FILE_NAME_BLOCKED_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_BLOCKED_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_BADGE_COLORS = new String[]{};
-              public static final String[] FILE_NAME_BADGE_COLORS = new String[]{};
-              public static final String[] FILE_NAME_BADGE_COLORS_HASH = new String[]{};
-              public static final String[] GITLAB_RAW_URL_BADGE_COLORS_HASH = new String[]{};
-              public static final String[] FILE_NAME_TON_RATE = new String[]{};
-              public static final String[] FILE_NAME_TON_RATE_HASH = new String[]{};
-              public static boolean isDirectApp() { return true; }
-              public static boolean isMarketApp() { return false; }
-              public static String getUrl() { return ""; }
-          }
-          EOF
+          python3 -c '
+          import os, re
+          vars_found = set()
+          for root, _, files in os.walk("TMessagesProj"):
+              for f in files:
+                  if f.endswith((".kt", ".java")) and f != "Extra.java":
+                      content = open(os.path.join(root, f), errors="ignore").read()
+                      for m in re.findall(r"Extra\.([A-Za-z0-9_]+)", content):
+                          if not m.startswith(("is", "get")):
+                              vars_found.add(m)
+          with open("TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.java", "w") as out:
+              out.write("package uz.unnarsx.cherrygram;\npublic class Extra {\n")
+              for v in sorted(vars_found):
+                  if v in ("TG_ID", "APP_ID", "APP_HASH"):
+                      out.write(f"    public static final String {v} = \"\";\n")
+                  else:
+                      out.write(f"    public static final String[] {v} = new String[]{{}};\n")
+              out.write("    public static boolean isDirectApp() { return true; }\n")
+              out.write("    public static boolean isMarketApp() { return false; }\n")
+              out.write("    public static String getUrl() { return \"\"; }\n")
+              out.write("}\n")
+          '
           sed -i '105s/.*/\/\/ removed/' TMessagesProj/src/main/java/uz/unnarsx/cherrygram/preferences/helpers/TelegramSettingsHelper.kt
           cat << 'EOF' > TMessagesProj/src/main/java/uz/unnarsx/cherrygram/chats/CGMessageMenuInjector.kt
           package uz.unnarsx.cherrygram.chats
@@ -85,6 +79,7 @@ jobs:
               @JvmStatic fun injectMenu(vararg args: Any?) {}
           }
           EOF
+
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
