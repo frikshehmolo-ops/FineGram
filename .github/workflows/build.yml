@@ -76,6 +76,8 @@ jobs:
               out.write("    public static String getUrl() { return \"\"; }\n")
               out.write("}\n")
           for imp in sorted(imports_found):
+              if "Extra." in imp:
+                  continue
               parts = imp.split(".")
               cls_name = parts[-1]
               if not cls_name[0].isupper():
